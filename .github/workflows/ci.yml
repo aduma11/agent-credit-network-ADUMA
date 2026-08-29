@@ -1,0 +1,24 @@
+name: Agent Credit Network CI
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install dependencies
+        run: pip install -r requirements.txt
+
+      - name: Lint contract
+        run: genvm-lint check contracts/AgentCreditNetwork.py
+
+      - name: Direct tests
+        run: pytest tests/direct/ -v
